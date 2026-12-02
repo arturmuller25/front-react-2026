@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { getErrorMessage } from "../services/api";
-import { createTask, deleteTask, listTasks, updateTask } from "../services/tasks";
+import { createTask, listTasks, updateTask } from "../services/tasks";
 
 export function useTasks() {
     const [tasks, setTasks] = useState([]);
@@ -68,12 +68,5 @@ export function useTasks() {
         });
     }
 
-    const removeTask = async (task) => {
-        return run(async () => {
-            await deleteTask(task.id);
-            setTasks(prevTasks => prevTasks.filter(t => t.id !== task.id));
-        });
-    }
-
-    return { tasks, status, loadError, reload, actionError, clearActionError: () => setActionError(null), addTask, editTask, toggleTask, removeTask };
+    return { tasks, status, loadError, reload, actionError, clearActionError: () => setActionError(null), addTask, editTask, toggleTask };
 }

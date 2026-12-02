@@ -2,7 +2,7 @@
 
 import { startTransition, useOptimistic, useState, useTransition } from "react";
 
-export default function TaskItem({ task, onToggle, onEdit, onRemove }) {
+export default function TaskItem({ task, onToggle, onEdit }) {
 
     const [concluida, setOptimisticConcluida] = useOptimistic(task.concluida);
     const [isEditing, setIsEditing] = useState(false);
@@ -108,14 +108,7 @@ export default function TaskItem({ task, onToggle, onEdit, onRemove }) {
                         <button className="task-action" type="button" onClick={() => setIsEditing(true)}>
                             Editar
                         </button>
-                        <button
-                            className="task-action task-action--danger"
-                            type="button"
-                            onClick={() => startSaving(async () => { await onRemove(task); })}
-                            aria-label={`Apagar: ${task.titulo}`}
-                        >
-                            Apagar
-                        </button>
+                        {/* botão Apagar: passo 7 */}
                     </div>
                 </>
             )}

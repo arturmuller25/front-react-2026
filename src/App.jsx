@@ -7,7 +7,7 @@ import TaskList from "./components/TaskList";
 import { useTasks } from "./hooks/useTasks"
 
 export default function App() {
-  const { tasks, status, loadError, reload, addTask, editTask, toggleTask, removeTask, actionError, clearActionError } = useTasks();
+  const { tasks, status, loadError, reload, addTask, editTask, toggleTask, actionError, clearActionError } = useTasks();
 
   return (
     <main className="app">
@@ -45,7 +45,7 @@ export default function App() {
                 <p>Nenhuma tarefa cadastrada</p>
               </div>
             ) : (
-              <TaskList tasks={tasks} onToggle={toggleTask} onEdit={editTask} onRemove={removeTask} />
+              <TaskList tasks={tasks} onToggle={toggleTask} onEdit={editTask} />
             )}
           </>
         )}
